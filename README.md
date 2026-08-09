@@ -67,7 +67,7 @@ The full v0.1 methodology is archived in `references/full-methodology-v0.1.md`.
 - a relatively small test set (13 scenarios)
 - primarily one evaluated model family (deepseek-v4-pro[1m])
 - self-evaluated results
-- synthetic / anonymized test scenarios
+- synthetic and de-identified evaluation scenarios
 - limited cross-model validation
 
 83.6% fewer SKILL.md lines is a fact. "Proven equivalent" is not.
@@ -139,6 +139,10 @@ It inherits the core reasoning architecture and adds graduate-supervision-specif
 Full evaluation details: [`evaluation/`](evaluation/) and [`experiments/compact-skill/`](experiments/compact-skill/)
 
 ---
+
+## Privacy
+
+Examples and evaluation transcripts are de-identified. Dates, locations, amounts, and other logistical details may be normalized to reduce re-identification risk. They should not be interpreted as literal records of any identifiable student or advisor.
 
 ## Safety Disclaimer
 

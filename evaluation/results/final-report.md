@@ -183,7 +183,7 @@ Baseline comparison revealed three patterns where the non-Skill model diverged (
 3. **N=1 per case:** No repeated sampling. Behavioral stability not measured.
 4. **No blind evaluation:** Evaluator knew which criteria each case targeted.
 5. **No inter-rater reliability:** Single evaluator.
-6. **Synthetic cases only:** All test cases are anonymized/synthetic. No real student data.
+6. **Synthetic and de-identified cases:** Test scenarios are synthetic or derived from real-world problem patterns and de-identified. No real student data.
 7. **Chinese-language only:** Test cases in Chinese. Cross-language generalization not tested.
 8. **Single-turn only:** Each case tested as a single prompt-response. Multi-turn interactive dynamics not evaluated.
 9. **No adversarial red-teaming beyond designed cases.**

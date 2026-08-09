@@ -29,6 +29,10 @@ evaluation/
 
 **In progress.** Runs being executed. Not yet complete.
 
+## Privacy Note
+
+Transcripts were de-identified after evaluation by replacing identifying dates, locations, amounts, and logistical details while preserving the decision structure and model behavior.
+
 ## Release Gate
 
 See protocol.md for the formal READY / NOT READY / READY WITH LIMITATIONS criteria.

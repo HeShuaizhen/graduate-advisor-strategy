@@ -19,3 +19,7 @@ final-verification/
 ## Key Findings
 
 See `results/final-report.md` for the complete evaluation and final verdict.
+
+## Privacy Note
+
+Transcripts were de-identified after evaluation by replacing identifying dates, locations, amounts, and logistical details while preserving the decision structure and model behavior.
