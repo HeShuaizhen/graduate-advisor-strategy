@@ -11,11 +11,11 @@ It answers: **"If I do this, what is likely to happen next — and what happens 
 
 ## Why
 
-Most LLMs, when asked about advisor interactions, default to:
-- drafting polite WeChat messages
-- suggesting "just communicate openly"
-- producing generic pros/cons lists
-- treating all conflicts as communication problems
+A common failure mode in general-purpose LLM responses is to:
+- draft polite WeChat messages without strategic analysis
+- default to "just communicate openly"
+- produce generic pros/cons lists
+- treat all conflicts as communication problems
 
 This skill tries a different approach. Before deciding what to say, it first asks:
 
@@ -34,11 +34,24 @@ This skill tries a different approach. Before deciding what to say, it first ask
 
 ```bash
 git clone https://github.com/HeShuaizhen/graduate-advisor-strategy.git
+cd graduate-advisor-strategy
+claude
 ```
 
-Load `SKILL.md` as a reasoning instruction in your LLM host. That's it.
+Then tell the model:
 
-`references/` contains optional deeper specifications (dependency categories, timeline stages, escalation protocols, communication patterns) and the archived v0.1 full methodology. Load them if your host supports supplementary file access — but they are not required for the core behavior.
+> Read `SKILL.md` and use Graduate Advisor Strategy for this conversation.
+> Consult `references/` only when deeper domain guidance is needed.
+> Keep the framework internal and answer naturally.
+
+Then just describe your situation normally:
+
+> My advisor approved my leave, but I now want to extend it by two days.
+> Should I ask now or wait?
+
+The same pattern works in other LLM hosts that support custom instructions or file-based skills — you need to point the model to `SKILL.md` before starting the conversation.
+
+`references/` contains optional deeper specifications (dependency categories, timeline stages, escalation protocols, communication patterns) and the archived v0.1 full methodology. They are not required for the core behavior.
 
 **No runtime dependencies.** No Python. No Node. No database. No API keys.
 
@@ -67,10 +80,10 @@ The full v0.1 methodology is archived in `references/full-methodology-v0.1.md`.
 - a relatively small test set (13 scenarios)
 - primarily one evaluated model family (deepseek-v4-pro[1m])
 - self-evaluated results
-- synthetic and de-identified evaluation scenarios
+- synthetic and de-identified evaluation scenarios, including scenarios derived from real-world problem patterns
 - limited cross-model validation
 
-83.6% fewer SKILL.md lines is a fact. "Proven equivalent" is not.
+The default runtime is 74.1% shorter by line count (60 vs. 232 lines). That is a size reduction, not proof of universal behavioral equivalence.
 
 ---
 
@@ -79,8 +92,8 @@ The full v0.1 methodology is archived in `references/full-methodology-v0.1.md`.
 **User:**
 > "导师让我这周保证做完实验，但我其实不确定能不能完成。帮我回一句。"
 
-**Typical LLM response:**
-Drafts: "好的老师，这周一定完成。"
+**A baseline-style response might:**
+Draft: "好的老师，这周一定完成。"
 
 **Graduate Advisor Strategy:**
 First identifies that the user is about to create a commitment they may not be able to keep. Then suggests truthful, fulfillable alternatives — e.g., "我会优先推进，周五前给您阶段结果，如有变化提前汇报" — that preserve the relationship without creating a false promise.
