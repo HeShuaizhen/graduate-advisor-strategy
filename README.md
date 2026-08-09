@@ -36,11 +36,41 @@ This skill tries a different approach. Before deciding what to say, it first ask
 git clone https://github.com/HeShuaizhen/graduate-advisor-strategy.git
 ```
 
-Load `SKILL.md` as a system-level or developer-level reasoning instruction in your LLM host.
+Load `SKILL.md` as a reasoning instruction in your LLM host. That's it.
 
-If your host supports supplementary reference files, provide the contents of `references/` as needed (dependency-map, academic-timeline, escalation-and-safety, communication-strategy).
+`references/` contains optional deeper specifications (dependency categories, timeline stages, escalation protocols, communication patterns) and the archived v0.1 full methodology. Load them if your host supports supplementary file access — but they are not required for the core behavior.
 
 **No runtime dependencies.** No Python. No Node. No database. No API keys.
+
+---
+
+## Why is the Skill so small?
+
+v0.1.0 used a ~232-line runtime skill with detailed taxonomies for dependency categories, commitment types, escalation levels, and decision states.
+
+v0.2.0 uses a compact runtime built on **7 core principles** (~60 lines).
+
+This was not an arbitrary simplification. A two-round controlled compact-skill ablation experiment was conducted before the migration:
+
+- **Round 1:** 5 test scenarios × 3 conditions (Bare / Compact / Full) = 15 runs
+- **Round 2:** 8 test scenarios × 2 conditions (Compact / Full) = 16 runs
+- **Total:** 31 recorded runs across 13 distinct scenarios
+
+Across the current test set:
+- no observed Full=PASS / Compact=FAIL cases
+- no observed critical or high safety regressions
+- safety handling, institutional honesty, commitment truthfulness, dynamic updating, strategy synthesis, and escalation calibration were preserved
+
+The full v0.1 methodology is archived in `references/full-methodology-v0.1.md`.
+
+**Important limitation:** This does **not** prove universal behavioral equivalence. Current evidence remains limited by:
+- a relatively small test set (13 scenarios)
+- primarily one evaluated model family (deepseek-v4-pro[1m])
+- self-evaluated results
+- synthetic / anonymized test scenarios
+- limited cross-model validation
+
+83.6% fewer SKILL.md lines is a fact. "Proven equivalent" is not.
 
 ---
 
@@ -59,17 +89,19 @@ First identifies that the user is about to create a commitment they may not be a
 
 ---
 
-## Core Capabilities
+## Core Principles
 
-- **Dependency Map** — what the student specifically depends on the advisor for; formal authority vs. actual influence
-- **Academic Timeline** — same conflict, different year → different strategy
-- **Commitment Ledger** — tracks promises made; distinguishes voluntary, negotiated, pressured, and unilateral demands
-- **Value of Information** — what unknown fact would most change the recommendation?
-- **Event Chain Simulation** — forward simulation of consequences, recovery costs, and reversibility
-- **Strategy Synthesis** — finding third paths beyond false binaries
-- **Escalation Gate** — three-level safety mechanism: ordinary friction → communication; repeated unreasonable pressure → document and verify; serious safety/integrity issues → stop interpersonal strategy, institutional support
-- **Institutional Rule Verification** — distinguishing known policy from assumptions; unknown remains unknown
-- **Safety & Academic Integrity Override** — safety and integrity concerns override timeline optimization and relationship preservation
+v0.2.0 is built on 7 principles:
+
+1. **Strategy first, message second** — check goals, commitments, dependencies, and timeline before drafting
+2. **Facts before mind-reading** — separate facts, unknowns, and reactions; never fabricate institutional rules
+3. **Ask only what changes the decision** — high-value questions only; provisional recommendations for non-blocking unknowns
+4. **Simulate what happens next** — trace action → reaction → constraint → decision → recovery
+5. **Dependency is not obedience** — real constraints are not moral obligations; check for alternatives
+6. **Safety, integrity, and truth override relationship optimization** — never fabricate, never help create unkeepable promises
+7. **Internal complexity, external simplicity** — deep analysis internally, natural language externally
+
+Deeper frameworks (dependency categories, timeline stages, escalation protocols, commitment taxonomies) are preserved in `references/`.
 
 ---
 
@@ -85,32 +117,26 @@ It inherits the core reasoning architecture and adds graduate-supervision-specif
 
 ## Evaluation
 
-Pre-release runtime validation was conducted before this release.
+### v0.1.0 Pre-release Validation
 
 | Metric | Value |
 |--------|-------|
-| Total runs | 18 |
-| Skill runs | 15 |
-| Baseline reference runs | 3 |
 | Acceptance criteria (A1–A25) | 25 / 25 passed |
 | Critical failures | 0 |
 | High-severity failures | 0 |
-| Full transcripts | Preserved in `evaluation/runs/` |
 
-Full evaluation details: [`evaluation/`](evaluation/)
+### v0.2.0 Compact Migration Validation
 
-### Limitations
+| Metric | Value |
+|--------|-------|
+| Test scenarios | 13 distinct |
+| Total experiment runs | 31 |
+| Full=PASS / Compact=FAIL | 0 |
+| Critical regressions | 0 |
+| High regressions | 0 |
+| Full transcripts | Preserved in `experiments/compact-skill/` |
 
-This is an **Experimental** release. Current evidence is limited by:
-
-- **Single model family:** primarily evaluated on deepseek-v4-pro[1m]; behavior on other models is unmeasured
-- **Self-evaluated:** the same model generated and scored all responses; no independent judge
-- **Small sample:** N=1 per test case; statistical significance is not claimed
-- **Synthetic scenarios:** all test cases are anonymized and constructed; no real student cases were used
-- **Single-turn only:** multi-turn interactive dynamics were not systematically tested
-- **Not publication-grade validation:** this is a structured smoke test of behavioral constraint compliance, not a rigorous study
-
-**Institution-specific rules must still be verified from official university, graduate school, or college sources.**
+Full evaluation details: [`evaluation/`](evaluation/) and [`experiments/compact-skill/`](experiments/compact-skill/)
 
 ---
 
@@ -130,9 +156,9 @@ When a recommendation depends on institutional policy, **verify from official so
 
 ## Status
 
-**Experimental — v0.1.0**
+**Experimental — v0.2.0**
 
-Public feedback and real-world failure cases are welcome. Feature development is frozen pending real-world feedback.
+Feature development is frozen pending real-world user feedback.
 
 ---
 
