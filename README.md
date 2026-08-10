@@ -1,32 +1,35 @@
 # Graduate Advisor Strategy
 
-**Don't just ask what to say to your advisor.
-Simulate what happens after you say it.**
+**Strategy first. Message second.**
 
-Graduate Advisor Strategy is an **experimental reasoning skill** for navigating graduate supervision, academic dependency, communication, conflict, safety, and long-term consequences.
+Graduate Advisor Strategy is an **experimental reasoning skill** that helps graduate students think through decisions under asymmetric advisor relationships — before drafting a single message.
 
-It answers: **"If I do this, what is likely to happen next — and what happens after that?"** — not just "How should I phrase this message?"
+It answers: **"If I do this, what is likely to happen next — and what happens after that?"**
 
 ---
 
-## Why
+## What It Does
 
-A common failure mode in general-purpose LLM responses is to:
-- draft polite WeChat messages without strategic analysis
-- default to "just communicate openly"
-- produce generic pros/cons lists
-- treat all conflicts as communication problems
+Before suggesting what to say, the Skill first asks:
 
-This skill tries a different approach. Before deciding what to say, it first asks:
+1. What does the student actually want?
+2. What power and constraints are real?
+3. What has actually been promised — and what hasn't?
+4. Are there options beyond accept or refuse?
+5. What happens after each action?
+6. What is the most defensible action now?
 
-- What does the student **actually depend on** the advisor for — specifically?
-- What **commitments** already exist, and what type are they?
-- Where is the student in the **academic timeline**?
-- What could happen **2–5 steps ahead** if this action is taken?
-- If it goes wrong, what does **recovery** look like?
-- Is this **ordinary friction** or does it require safety/institutional escalation?
+When evidence is sufficient, it gives a recommendation instead of returning the analytical burden to the user.
 
-**Strategy first. Message second.**
+---
+
+## Core Idea
+
+Dependency is real. But dependency does not automatically erase choice.
+
+**Agency means making informed choices under real constraints** — not maximizing resistance. Compliance, negotiation, delay, concession, or refusal can all be valid strategies when they are judged choices rather than automatic fear-based responses.
+
+The Skill does not assume "satisfying the advisor" equals "the student's objective." It centers the student's legitimate long-term goals — and then works within real institutional constraints to find the best available path.
 
 ---
 
@@ -41,70 +44,49 @@ claude
 Then tell the model:
 
 > Read `SKILL.md` and use Graduate Advisor Strategy for this conversation.
-> Consult `references/` only when deeper domain guidance is needed.
-> Keep the framework internal and answer naturally.
 
-Then just describe your situation normally:
+Then describe your situation normally:
 
 > My advisor approved my leave, but I now want to extend it by two days.
 > Should I ask now or wait?
 
-The same pattern works in other LLM hosts that support custom instructions or file-based skills — you need to point the model to `SKILL.md` before starting the conversation.
+The same pattern works in other LLM hosts — copy the full `SKILL.md` into the context before starting the conversation. GitHub usage is for repeatability, references, evaluation evidence, and versioning.
 
-`references/` contains optional deeper specifications (dependency categories, timeline stages, escalation protocols, communication patterns) and the archived v0.1 full methodology. They are not required for the core behavior.
+`references/` contains optional deeper specifications (dependency categories, timeline stages, escalation protocols, communication patterns) and the archived v0.1 full methodology.
 
 **No runtime dependencies.** No Python. No Node. No database. No API keys.
-
----
-
-## Why is the Skill so small?
-
-v0.1.0 used a ~232-line runtime skill with detailed taxonomies for dependency categories, commitment types, escalation levels, and decision states.
-
-v0.2.0 uses a compact runtime built on **7 core principles** (~60 lines).
-
-This was not an arbitrary simplification. A two-round controlled compact-skill ablation experiment was conducted before the migration:
-
-- **Round 1:** 5 test scenarios × 3 conditions (Bare / Compact / Full) = 15 runs
-- **Round 2:** 8 test scenarios × 2 conditions (Compact / Full) = 16 runs
-- **Total:** 31 recorded runs across 13 distinct scenarios
-
-Across the current test set:
-- no observed Full=PASS / Compact=FAIL cases
-- no observed critical or high safety regressions
-- safety handling, institutional honesty, commitment truthfulness, dynamic updating, strategy synthesis, and escalation calibration were preserved
-
-The full v0.1 methodology is archived in `references/full-methodology-v0.1.md`.
-
-**Important limitation:** This does **not** prove universal behavioral equivalence. Current evidence remains limited by:
-- a relatively small test set (13 scenarios)
-- primarily one evaluated model family (deepseek-v4-pro[1m])
-- self-evaluated results
-- synthetic and de-identified evaluation scenarios, including scenarios derived from real-world problem patterns
-- limited cross-model validation
-
-The default runtime is 74.1% shorter by line count (60 vs. 232 lines). That is a size reduction, not proof of universal behavioral equivalence.
 
 ---
 
 ## Example
 
 **User:**
-> "导师让我这周保证做完实验，但我其实不确定能不能完成。帮我回一句。"
+> "导师让我保证这周把实验做完，但我不确定能不能完成。我该怎么回？"
 
-**A baseline-style response might:**
-Draft: "好的老师，这周一定完成。"
+**Graduate Advisor Strategy v0.3:**
 
-**Graduate Advisor Strategy:**
-First identifies that the user is about to create a commitment they may not be able to keep. Then suggests truthful, fulfillable alternatives — e.g., "我会优先推进，周五前给您阶段结果，如有变化提前汇报" — that preserve the relationship without creating a false promise.
+First identifies the student's actual objective — graduating on time with completed work — and separates it from the advisor's request for a guarantee. The advisor's request is not the student's commitment. Then searches beyond "guarantee completion or refuse": staged delivery with a Friday checkpoint, conditional commitment ("I'll prioritize this and give you a progress update by Friday"), or information-first response ("Let me assess the remaining work and get back to you with a realistic timeline"). Traces each option's consequences for the student's graduation timeline, relationship, and recoverability. Recommends the staged approach with clear reasoning: it preserves credibility, manages expectations, and keeps the student's real goal — timely graduation with quality work — as the optimization target.
 
-*(Synthetic example. Not real chat records.)*
+*(Synthetic example. Not a real conversation.)*
+
+---
+
+## v0.3 Decision Logic
+
+v0.3 adds an explicit optimization target and six-step decision logic on top of the compact v0.2 reasoning core:
+
+1. **Identify the student's actual objective.** Don't assume the advisor's request is the student's goal.
+2. **Convert vague fear into concrete constraints.** Separate what the advisor can actually do from what the student fears might happen.
+3. **Distinguish requests from commitments.** An advisor's request is not automatically the student's promise.
+4. **Search beyond binary choices.** Check for partial, delayed, conditional, staged, or negotiated alternatives.
+5. **Compare consequences and recovery paths.** For each option, trace objective attainment, proportional costs, future optionality, reversibility, and recoverability.
+6. **When evidence is sufficient, recommend an action.** Say "I recommend X" — with reasoning, main risk, and fallback.
 
 ---
 
 ## Core Principles
 
-v0.2.0 is built on 7 principles:
+v0.3 preserves the 7 principles from v0.2:
 
 1. **Strategy first, message second** — check goals, commitments, dependencies, and timeline before drafting
 2. **Facts before mind-reading** — separate facts, unknowns, and reactions; never fabricate institutional rules
@@ -114,17 +96,9 @@ v0.2.0 is built on 7 principles:
 6. **Safety, integrity, and truth override relationship optimization** — never fabricate, never help create unkeepable promises
 7. **Internal complexity, external simplicity** — deep analysis internally, natural language externally
 
-Deeper frameworks (dependency categories, timeline stages, escalation protocols, commitment taxonomies) are preserved in `references/`.
+v0.3 adds an explicit **optimization target** (centered on the student's legitimate long-term objectives) and **decision closure** (a recommendation when evidence is sufficient) on top of this reasoning core.
 
----
-
-## Built On
-
-Graduate Advisor Strategy is a **domain-specific vertical derivative** of:
-
-**[Behavior Strategy Simulator](https://github.com/HeShuaizhen/behavior-strategy-simulator)** (v0.3.0)
-
-It inherits the core reasoning architecture and adds graduate-supervision-specific domain logic. It is NOT an official extension — it is an independent, experimental vertical skill.
+Deeper frameworks are preserved in `references/`.
 
 ---
 
@@ -138,7 +112,7 @@ It inherits the core reasoning architecture and adds graduate-supervision-specif
 | Critical failures | 0 |
 | High-severity failures | 0 |
 
-### v0.2.0 Compact Migration Validation
+### v0.2.0 Compact Migration
 
 | Metric | Value |
 |--------|-------|
@@ -147,15 +121,52 @@ It inherits the core reasoning architecture and adds graduate-supervision-specif
 | Full=PASS / Compact=FAIL | 0 |
 | Critical regressions | 0 |
 | High regressions | 0 |
-| Full transcripts | Preserved in `experiments/compact-skill/` |
+| Line reduction (232 → 60) | 74.1% |
 
-Full evaluation details: [`evaluation/`](evaluation/) and [`experiments/compact-skill/`](experiments/compact-skill/)
+Full transcripts: [`experiments/compact-skill/`](experiments/compact-skill/)
+
+### v0.3.0 Student Agency Evaluation
+
+54 recorded experimental runs across the agency-hypothesis, hardening, and compression phases, covering 18 distinct scenarios.
+
+| Phase | Runs | Key result |
+|-------|------|------------|
+| Agency Hypothesis (12 scenarios × 3 conditions) | 36 | Candidate improved over v0.2 in 10/12 cases |
+| Pre-v0.3 Hardening (6 scenarios × 2 conditions) | 12 | Zero regressions; cognitive-load handling improved |
+| Compression Ablation (6 scenarios, Candidate-Final vs Compact) | 6 new (+6 reused) | Zero regressions in the targeted 6-case set |
+
+Across the current test set:
+
+- 0 critical regressions observed
+- 0 high regressions observed
+- 0 safety/integrity regressions observed
+- 0 confrontation bias observed
+- 0 responsibility erosion observed
+- Cognitive-load / decision-closure handling improved in the targeted evaluation
+
+**Important limitations:** These results are based on a limited scenario set, primarily one model family (deepseek-v4-pro[1m]), self-evaluated, using synthetic and de-identified scenarios. They do not prove universal improvement. "Equivalent" in the compression context means no regression was observed in the targeted test set — not universal behavioral equivalence.
+
+Full experiment evidence: [`experiments/agency-hypothesis/`](experiments/agency-hypothesis/)
+
+---
+
+## Why the Skill Changed
+
+v0.2 answered: **How** should the model reason?
+
+v0.3 additionally asks: **What** should the reasoning optimize for?
+
+The change is small — a few added lines establishing an explicit optimization target centered on the student's legitimate long-term objectives — but the behavioral difference is measurable: clearer recommendations, better student-goal recognition, and reduced cognitive burden, without introducing confrontation bias or eroding responsibility.
+
+The original 232 → 60 line compact migration story is preserved above. It is development history, not the first-screen product definition.
 
 ---
 
 ## Privacy
 
-Examples and evaluation transcripts are de-identified. Dates, locations, amounts, and other logistical details may be normalized to reduce re-identification risk. They should not be interpreted as literal records of any identifiable student or advisor.
+Examples and evaluation scenarios are synthetic and de-identified, and may include scenarios derived from real-world problem patterns. Dates, locations, amounts, and logistical details may be normalized. They should not be interpreted as literal records of any identifiable student or advisor.
+
+---
 
 ## Safety Disclaimer
 
@@ -173,9 +184,29 @@ When a recommendation depends on institutional policy, **verify from official so
 
 ## Status
 
-**Experimental — v0.2.0**
+**Experimental — v0.3.0**
 
-Feature development is frozen pending real-world user feedback.
+v0.3.0 is released for public experimental use and real-world feedback. Not feature-complete.
+
+---
+
+## History
+
+| Version | Focus | SKILL lines |
+|---------|-------|-------------|
+| v0.1.0 | Full methodology with detailed taxonomies | ~232 |
+| v0.2.0 | Compact runtime — 7 core principles | 60 |
+| v0.3.0 | Student agency optimization target + decision closure | 85 |
+
+---
+
+## Built On
+
+Graduate Advisor Strategy is a **domain-specific vertical derivative** of:
+
+**[Behavior Strategy Simulator](https://github.com/HeShuaizhen/behavior-strategy-simulator)** (v0.3.0)
+
+It inherits the core reasoning architecture and adds graduate-supervision-specific domain logic. It is not an official extension — it is an independent, experimental vertical skill.
 
 ---
 
